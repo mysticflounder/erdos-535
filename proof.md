@@ -1,6 +1,6 @@
 # Sets without r equal pairwise gcds, r growing with N: an answer to a question of Abbott and Gardner
 
-Label: PROVEN (1 referee report, all confirmed: verify/0535-proof1.json). This is a variant of Erdős #535 in which r tends
+Label: PROVEN (1 AI referee report, confirmed: referee/0535-proof1.json). This is a variant of Erdős #535 in which r tends
 to infinity with N. The original problem has r fixed and is settled elsewhere
 (see "Relation to earlier work").
 
@@ -28,6 +28,10 @@ divisors are all equal. Call such a set A *r-good*.
   The Corollary answers yes, with h(a) = a/(1+a). The lower bound is theirs. The
   upper bound combines the sunflower bound of Bell, Chueluecha and Warnke with a
   count of integers with a given number of large prime factors.
+- Abbott and Hanson [AH70] lowered the upper bound of [AG67] to
+  f(n, [log^a n]) < n^{(a+1)/(a+2)+ε}. This is still larger than n^{a/(1+a)}. It is
+  the closest earlier upper bound that we know of. Both papers quote from [E64] the
+  sharper result f(n, [n^a]) = (c_a+o(1)) n for 0 < a < 1.
 - For fixed r, the limit of (log f_r(N)) (log log N)/log N is known: Plasma AI,
   Lean project `plasma-ai/erdos-535`, Palomar entry PALOMAR-2026-12-19-000192.
   Its README mentions the growing-r regime of [AG67] and states no result for it.
@@ -149,13 +153,15 @@ hypothesis of the Theorem holds and log r/(log r+ℓ) → a/(1+a). ∎
 
 **Remark.** With the 1960 Erdős-Rado bound k!(r-1)^k in place of (1), the same
 argument balances θ(a+1) against 1-θ and gives the exponent (a+1)/(a+2), and
-1/2 when r is fixed. So the logarithmic sunflower bound is what makes the two
-exponents meet.
+1/2 when r is fixed; these are the exponents of [AH70]. So the logarithmic
+sunflower bound is what makes the two exponents meet.
 
 ## 4. References
 
 - [AG67] H. L. Abbott, B. Gardner, An extremal problem in number theory, Canad.
   Math. Bull. 10 (1967) 173-177. doi:10.4153/CMB-1967-015-8. Read.
+- [AH70] H. L. Abbott, D. Hanson, An extremal problem in number theory, Bull.
+  London Math. Soc. 2 (1970) 324-326. doi:10.1112/blms/2.3.324. Read.
 - [BCW21] T. Bell, S. Chueluecha, L. Warnke, Note on sunflowers, Discrete Math.
   344 (2021) 112367. Read in the version arXiv:2009.09327v2.
 - [E64] P. Erdős, On a problem in elementary number theory and a combinatorial

@@ -1,0 +1,112 @@
+# formalization.yaml (v0.3): metadata for this formalization.
+# {{NEEDS_ADAM_INPUT}} marks values that only the project owner can fill.
+
+version: "v0.3"
+
+project:
+  name: "erdos-535"
+  authors: ["mysticflounder"]
+  license: "MIT"
+  repo: "{{NEEDS_ADAM_INPUT}}"  # not published when this file was written
+  subproject: "Headline"
+
+arxiv_categories: ["math.NT", "math.CO"]
+msc2020: ["11B75", "05D05", "11N25"]
+
+sources:
+  - title: "Erdős Problem #535"
+    authors: ["Thomas Bloom (site)"]
+    id: "https://www.erdosproblems.com/535"
+    type: "web"
+    note: "The problem, for fixed r. This formalization treats r growing with N and does not claim the fixed-r result."
+  - title: "Sets without r equal pairwise gcds, r growing with N (proof.md in this repository)"
+    authors: ["mysticflounder"]
+    id: "proof.md"
+    type: "informal proof"
+    note: "The Theorem and the Corollary are formalized."
+  - title: "An extremal problem in number theory"
+    authors: ["H. L. Abbott", "B. Gardner"]
+    id: "Canad. Math. Bull. 10 (1967) 173-177, doi:10.4153/CMB-1967-015-8"
+    type: "article"
+    note: "Asks the question that the Corollary answers. The lower exponent a/(1+a) and the block construction are from this paper."
+  - title: "An extremal problem in number theory"
+    authors: ["H. L. Abbott", "D. Hanson"]
+    id: "Bull. London Math. Soc. 2 (1970) 324-326, doi:10.1112/blms/2.3.324"
+    type: "article"
+    note: "The closest earlier upper exponent that we know of, (a+1)/(a+2)."
+  - title: "Note on sunflowers"
+    authors: ["Tolson Bell", "Suchakree Chueluecha", "Lutz Warnke"]
+    id: "arXiv:2009.09327v2; Discrete Math. 344 (2021) 112367"
+    type: "article"
+    note: "Theorem 1 is the external hypothesis BellChueluechaWarnke. It was compared with the arXiv version."
+
+status:
+  scope: >
+    For 3 <= r(N) <= N with log r / log log log N -> infinity:
+    log f_r(N) = (1+o(1)) log N log r / (log r + log log N), and
+    f_r(N) = N^(a/(1+a)+o(1)) for r = floor((log N)^a), a > 0 fixed. Both are conditional on
+    BellChueluechaWarnke. The lower bound is also proved separately without a hypothesis.
+  sorry_count: 0
+  sorry_count_note: "Challenge.lean contains one sorry per theorem by design; the project and Solution.lean contain none."
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  theorems:
+    - "Headline.main"
+    - "Headline.lower_half"
+  main_results:
+    - declaration: "Erdos535.main"
+      file: "Erdos535/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/Headline/config.json"
+      literature_dependencies: ["arXiv:2009.09327v2, Theorem 1 (hypothesis BellChueluechaWarnke)"]
+    - declaration: "Erdos535.lower_half"
+      file: "Erdos535/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/Headline/config.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Anthropic Claude models"]
+      framework: "Claude Code"
+      cost:
+        wall_time: "{{NEEDS_ADAM_INPUT}}"
+        spend_usd: "{{NEEDS_ADAM_INPUT}}"
+        hardware: "{{NEEDS_ADAM_INPUT}}"
+        tokens: "{{NEEDS_ADAM_INPUT}}"
+  notes: >
+    AI agents wrote the informal proof (2026-12-24), the referee report and the Lean
+    formalization, in an automated sweep of the Erdős problems in December 2026.
+
+fidelity:
+  divergences: >
+    The Lean proof avoids the passage to subsequences in proof.md; the statements are the same.
+    Chebyshev's bounds come from Mathlib and the part of Mertens' theorem that is used is proved
+    in the project. BellChueluechaWarnke is stated for ground types in Type (universe 0).
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >
+    An AI referee checked the informal proof (referee/), not the Lean code. There has been no
+    human peer review. A local leanprover/comparator run on 2026-12-26 (macOS, no sandbox,
+    nanoda and Lean kernels) ended with "Your solution is okay!".
+
+alignment:
+  namespace: "Erdos535 (restated under Headline)"
+  statements:
+    - source: "proof.md, Theorem and Corollary"
+      lean: "Erdos535.main"
+      module: "Erdos535.Main"
+      status: "proved, conditional on BellChueluechaWarnke"
+    - source: "proof.md, Section 3, lower bound"
+      lean: "Erdos535.lower_half"
+      module: "Erdos535.Main"
+      status: "proved"
+
+acknowledgements: >
+  Built on Lean 4 and mathlib4. The packaging follows leanprover/comparator and the
+  formalization.yaml standard of the mathlib initiative.
