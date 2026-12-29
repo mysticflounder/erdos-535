@@ -1,13 +1,12 @@
 # formalization.yaml (v0.3): metadata for this formalization.
-# {{NEEDS_ADAM_INPUT}} marks values that only the project owner can fill.
 
 version: "v0.3"
 
 project:
   name: "erdos-535"
-  authors: ["mysticflounder"]
+  authors: ["Adam McKenna"]
   license: "MIT"
-  repo: "{{NEEDS_ADAM_INPUT}}"  # not published when this file was written
+  repo: "https://github.com/mysticflounder/erdos-535"
   subproject: "Headline"
 
 arxiv_categories: ["math.NT", "math.CO"]
@@ -19,11 +18,11 @@ sources:
     id: "https://www.erdosproblems.com/535"
     type: "web"
     note: "The problem, for fixed r. This formalization treats r growing with N and does not claim the fixed-r result."
-  - title: "Sets without r equal pairwise gcds, r growing with N (proof.md in this repository)"
-    authors: ["mysticflounder"]
-    id: "proof.md"
-    type: "informal proof"
-    note: "The Theorem and the Corollary are formalized."
+  - title: "Sets without r equal pairwise gcds when r grows with N (paper/erdos-535.pdf)"
+    authors: ["Adam McKenna"]
+    id: "paper/erdos-535.tex in this repository"
+    type: "unrefereed manuscript, written by AI agents"
+    note: "Theorem 1 and Corollary 2 are formalized; Proposition 5 is the lower bound."
   - title: "An extremal problem in number theory"
     authors: ["H. L. Abbott", "B. Gardner"]
     id: "Canad. Math. Bull. 10 (1967) 173-177, doi:10.4153/CMB-1967-015-8"
@@ -34,6 +33,11 @@ sources:
     id: "Bull. London Math. Soc. 2 (1970) 324-326, doi:10.1112/blms/2.3.324"
     type: "article"
     note: "The closest earlier upper exponent that we know of, (a+1)/(a+2)."
+  - title: "Some combinatorial theorems with an application to a problem in number theory"
+    authors: ["B. I. Gardner"]
+    id: "MA thesis, Memorial University of Newfoundland, 1967, https://research.library.mun.ca/7133/"
+    type: "thesis"
+    note: "States the question as open."
   - title: "Note on sunflowers"
     authors: ["Tolson Bell", "Suchakree Chueluecha", "Lutz Warnke"]
     id: "arXiv:2009.09327v2; Discrete Math. 344 (2021) 112367"
@@ -72,18 +76,15 @@ automation:
     - method: "agent"
       models: ["Anthropic Claude models"]
       framework: "Claude Code"
-      cost:
-        wall_time: "{{NEEDS_ADAM_INPUT}}"
-        spend_usd: "{{NEEDS_ADAM_INPUT}}"
-        hardware: "{{NEEDS_ADAM_INPUT}}"
-        tokens: "{{NEEDS_ADAM_INPUT}}"
   notes: >
     AI agents wrote the informal proof (2026-12-24), the referee report and the Lean
-    formalization, in an automated sweep of the Erdős problems in December 2026.
+    formalization (2026-12-26), in an automated survey of the Erdős problems, and the paper
+    (2026-12-29). Run time, spend and token counts were not recorded per problem.
 
 fidelity:
   divergences: >
-    The Lean proof avoids the passage to subsequences in proof.md; the statements are the same.
+    The Lean proof and the paper avoid the passage to subsequences in proof.md; the statements
+    are the same.
     Chebyshev's bounds come from Mathlib and the part of Mertens' theorem that is used is proved
     in the project. BellChueluechaWarnke is stated for ground types in Type (universe 0).
 
@@ -91,18 +92,19 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    An AI referee checked the informal proof (referee/), not the Lean code. There has been no
-    human peer review. A local leanprover/comparator run on 2026-12-26 (macOS, no sandbox,
-    nanoda and Lean kernels) ended with "Your solution is okay!".
+    An AI referee checked the informal proof (proof.md; report in referee/), not the Lean code
+    or the paper. There has been no human review. The workflow
+    .github/workflows/comparator.yml runs leanprover/comparator (landrun sandbox, nanoda and
+    Lean kernels).
 
 alignment:
   namespace: "Erdos535 (restated under Headline)"
   statements:
-    - source: "proof.md, Theorem and Corollary"
+    - source: "paper, Theorem 1 and Corollary 2"
       lean: "Erdos535.main"
       module: "Erdos535.Main"
       status: "proved, conditional on BellChueluechaWarnke"
-    - source: "proof.md, Section 3, lower bound"
+    - source: "paper, Proposition 5"
       lean: "Erdos535.lower_half"
       module: "Erdos535.Main"
       status: "proved"

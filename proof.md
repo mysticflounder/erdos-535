@@ -4,6 +4,10 @@ Label: PROVEN (1 AI referee report, confirmed: referee/0535-proof1.json). This i
 to infinity with N. The original problem has r fixed and is settled elsewhere
 (see "Relation to earlier work").
 
+This is the written proof that the AI referee checked. The paper
+(paper/erdos-535.pdf) presents the same method in the organisation of the Lean
+proof.
+
 ## 1. Statement
 
 Logarithms are natural. For 3 <= r <= N let f_r(N) be the largest size of a set
@@ -21,28 +25,35 @@ divisors are all equal. Call such a set A *r-good*.
 
 ### Relation to earlier work
 
-- Abbott and Gardner [AG67, p. 174] ask whether f(n, [log^a n]) = n^{h(a)+o(1)}
-  and, if so, to determine h(a). Their f(n,k) is f_k(n) here. Their Theorem 1
-  gives, for every ε > 0 and large n,
+- Abbott and Gardner [AG67, p. 174] ask whether f(n, [log^a n]) = n^{h(a)}, up
+  to a factor n^{o(1)}, and, if so, to determine h(a). Their f(n,k) is f_k(n)
+  here. Their Theorem 1 gives, for every ε > 0 and large n,
   n^{a/(1+a)-ε} < f(n, [log^a n]) < n^{(2a+3)/(2a+4)+ε}.
-  The Corollary answers yes, with h(a) = a/(1+a). The lower bound is theirs. The
-  upper bound combines the sunflower bound of Bell, Chueluecha and Warnke with a
-  count of integers with a given number of large prime factors.
+  B. Gardner's thesis [G67] states the question with the error term n^{o(1)} and
+  that h(a) could not be determined. The Corollary answers yes, with
+  h(a) = a/(1+a). The lower bound is theirs. The upper bound combines the
+  sunflower bound of Bell, Chueluecha and Warnke with a count of integers with a
+  given number of large prime factors. The split by the number of prime factors
+  is that of Erdős [E64] and of [AH70].
+- If log r/log log N → ∞, the Theorem reads log f_r(N) = (1+o(1)) log N, and it
+  follows from the lower bound of [AG67] and monotonicity (Section 3, the case
+  a = ∞).
 - Abbott and Hanson [AH70] lowered the upper bound of [AG67] to
   f(n, [log^a n]) < n^{(a+1)/(a+2)+ε}. This is still larger than n^{a/(1+a)}. It is
-  the closest earlier upper bound that we know of. Both papers quote from [E64] the
-  sharper result f(n, [n^a]) = (c_a+o(1)) n for 0 < a < 1.
-- For fixed r, the limit of (log f_r(N)) (log log N)/log N is known: Plasma AI,
-  Lean project `plasma-ai/erdos-535`, Palomar entry PALOMAR-2026-12-19-000192.
-  Its README mentions the growing-r regime of [AG67] and states no result for it.
-  Lemmas 1 and 2 below (split at a cutoff slightly below log N) are also in that
-  work; the split goes back to Erdős [E64].
-- We found no earlier answer to the question of [AG67]. The upper bound of the
-  Corollary for all a > 0 implies f_r(N) = N^{o(1)} for each fixed r, since
-  f_r(N) is nondecreasing in r and a/(1+a) → 0 as a → 0. According to the problem
-  page, the best exponent for fixed r before the sunflower bound of Alweiss,
-  Lovett, Wu and Zhang (2019) was 1/2 (Abbott and Hanson 1970). So an earlier
-  answer would have to date from 2019 or later.
+  the closest earlier upper bound that we know of.
+- For r = [n^a] with 0 < a < 1 more is known: f(n, [n^a]) = (c_a+o(1)) n, proved
+  in [G67, Theorem 3.1.3], where the statement is credited to the referee of
+  [AG67]. The papers [AG67] and [AH70] attribute it to [E64].
+- The encoding of Lemma 1 is used by Sunder, Kumrawat and Cheri (April 2026,
+  https://github.com/HrishiS18/gcd-sunflower-paper). The split at a cutoff near
+  log N (Lemma 2) goes back to Erdős [E64] and is used by them.
+- For fixed r, the limit of (log f_r(N)) (log log N)/log N is known:
+  DomTheDeveloper/math (29 November 2026), crabsatellite/
+  erdos-535-equal-gcd-limit (3 December 2026) and Plasma AI,
+  plasma-ai/erdos-535 (Palomar entry PALOMAR-2026-12-19-000192), all on GitHub.
+  They use the encoding of Lemma 1 and a cutoff below log N.
+- We found no earlier statement of the upper bound of the Corollary. The search
+  ended on 29 December 2026 and was not exhaustive.
 
 ### External results used
 
@@ -159,11 +170,14 @@ sunflower bound is what makes the two exponents meet.
 ## 4. References
 
 - [AG67] H. L. Abbott, B. Gardner, An extremal problem in number theory, Canad.
-  Math. Bull. 10 (1967) 173-177. doi:10.4153/CMB-1967-015-8. Read.
+  Math. Bull. 10 (1967) 173-177. doi:10.4153/CMB-1967-015-8.
 - [AH70] H. L. Abbott, D. Hanson, An extremal problem in number theory, Bull.
-  London Math. Soc. 2 (1970) 324-326. doi:10.1112/blms/2.3.324. Read.
+  London Math. Soc. 2 (1970) 324-326. doi:10.1112/blms/2.3.324.
 - [BCW21] T. Bell, S. Chueluecha, L. Warnke, Note on sunflowers, Discrete Math.
-  344 (2021) 112367. Read in the version arXiv:2009.09327v2.
+  344 (2021) 112367. Used in the version arXiv:2009.09327v2.
 - [E64] P. Erdős, On a problem in elementary number theory and a combinatorial
-  problem, Math. Comp. 18 (1964) 644-646. Read:
+  problem, Math. Comp. 18 (1964) 644-646.
   https://users.renyi.hu/~p_erdos/1964-10.pdf
+- [G67] B. I. Gardner, Some combinatorial theorems with an application to a
+  problem in number theory, MA thesis, Memorial University of Newfoundland, 1967.
+  https://research.library.mun.ca/7133/

@@ -30,7 +30,8 @@ The proof follows proof.md, with two changes that avoid its passage to subsequen
 * Lower bound: the block construction is done uniformly for `log r ≤ M log log N`, and larger `r`
   are handled by monotonicity in `r`.
 
-"proof.md" is the file `proof.md` at the root of this repository.
+"proof.md" is the file `proof.md` at the root of this repository.  The paper
+`paper/erdos-535.tex` presents the proof in the organisation used here.
 -/
 
 namespace Erdos535

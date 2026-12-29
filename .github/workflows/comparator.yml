@@ -83,12 +83,13 @@ jobs:
           echo "COMPARATOR_LANDRUN=$RUNNER_TEMP/landrun/landrun" >> "$GITHUB_ENV"
 
           # comparator at a fixed commit, with the project's toolchain. The first build fetches
-          # lean4export; then one line of its parser is patched (see comparator/README.md).
+          # lean4export and stops at the line patched below (Json.Parser.anyCore.run does not
+          # exist in Lean v4.37.0), so its failure is expected; see comparator/README.md.
           git clone https://github.com/leanprover/comparator "$RUNNER_TEMP/cmp"
           cd "$RUNNER_TEMP/cmp"
           git checkout "$COMPARATOR_COMMIT"
           echo "$COMPARATOR_TOOLCHAIN" > lean-toolchain
-          lake build
+          lake build || true
           PARSE=.lake/packages/lean4export/Export/Parse.lean
           sed -i 's/Json\.Parser\.anyCore\.run line/Json.parse line/' "$PARSE"
           grep -F 'Json.parse line' "$PARSE"

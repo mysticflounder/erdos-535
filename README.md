@@ -1,29 +1,67 @@
-# Erdős Problem #535 with growing r: the exponent a/(1+a) for sets without r equal pairwise gcds
-
-Let `f_r(N)` be the largest size of a subset of `{1, …, N}` in which no `r` elements have the same
-pairwise greatest common divisor. For `r = ⌊(log N)^a⌋` with `a > 0` fixed, we show that
-`f_r(N) = N^{a/(1+a)+o(1)}`. This answers a question of Abbott and Gardner from 1967. This repository
-contains the proof and a Lean 4 formalization, conditional on one published theorem, that can be
-checked with [leanprover/comparator](https://github.com/leanprover/comparator).
-
-This is a variant of the problem, in which `r` grows with `N`. The problem as posed has `r` fixed; it
-was settled by others (see below).
+# Sets without r equal pairwise gcds, with r growing (a variant of Erdős Problem #535)
 
 Problem page: https://www.erdosproblems.com/535
 
-## The problem
+Let `f_r(N)` be the largest size of a subset of `{1, …, N}` in which no `r` elements have the same
+pairwise greatest common divisor. This repository treats `r = r(N)` growing with `N`, and contains a
+paper ([`paper/erdos-535.pdf`](paper/erdos-535.pdf)) and a Lean 4 formalization that is conditional
+on one published theorem. The work was written by AI agents and has had no human review.
 
-Let `r ≥ 3`, and let `f_r(N)` be the largest size of a subset of `{1, …, N}` such that no subset of
-size `r` has the same pairwise greatest common divisor between all elements. Estimate `f_r(N)`.
-
-Erdős (1964) proved `f_r(N) > N^{c_r/log log N}` and conjectured an upper bound of the same shape.
-
-Abbott and Gardner (1967, p. 174) let `r` grow with `N`. They asked whether
-`f_r(N) = N^{h(a)+o(1)}` for `r = ⌊(log N)^a⌋` and, if so, to determine `h(a)`.
-
-## Result
-
+This is a variant. The problem as posed has `r` fixed, and others have treated it (see below).
 Logarithms are natural.
+
+## Earlier and concurrent work
+
+### Growing r
+
+- **Abbott and Gardner (1967)**, *An extremal problem in number theory*, Canad. Math. Bull. 10,
+  173–177, [doi:10.4153/CMB-1967-015-8](https://doi.org/10.4153/CMB-1967-015-8). For
+  `r = ⌊(log N)^a⌋`, every `ε > 0` and large `N`, Theorem 1 gives
+  `N^{a/(1+a)−ε} < f_r(N) < N^{(2a+3)/(2a+4)+ε}`. On p. 174 they ask whether `f_r(N) = N^{h(a)}`,
+  up to a factor `N^{o(1)}`, and what `h(a)` is.
+- **B. Gardner (1967)**, *Some combinatorial theorems with an application to a problem in number
+  theory*, MA thesis, Memorial University of Newfoundland,
+  [library record](https://research.library.mun.ca/7133/). It contains the same theorem and states
+  that `h(a)` could not be determined. Its Theorem 3.1.3 proves `f_r(N) = (c_a + o(1)) N` for
+  `r = ⌊N^a⌋`, `0 < a < 1`, with `c_a` depending only on `a`.
+- **Abbott and Hanson (1970)**, *An extremal problem in number theory*, Bull. London Math. Soc. 2,
+  324–326, [doi:10.1112/blms/2.3.324](https://doi.org/10.1112/blms/2.3.324):
+  `f_r(N) < N^{(a+1)/(a+2)+ε}` for `r = ⌊(log N)^a⌋`, and `f_r(N) < N^{1/2+ε}` for fixed `r`. This is
+  the best earlier upper exponent that we found.
+
+### Ingredients
+
+- **Erdős (1964)**, Math. Comp. 18, 644–646,
+  [PDF](https://users.renyi.hu/~p_erdos/1964-10.pdf): the problem, the link with sunflowers, the
+  split of the integers by their number of prime factors (giving the upper exponent `3/4` for fixed
+  `r`), and a sketch of the removal of small prime factors.
+- **Sunder, Kumrawat and Cheri (April 2026)**,
+  [note](https://github.com/HrishiS18/gcd-sunflower-paper): the encoding of gcds by intersections of
+  sets of prime powers.
+- **Bell, Chueluecha and Warnke (2021)**, *Note on sunflowers*, Discrete Math. 344, 112367,
+  [arXiv:2009.09327](https://arxiv.org/abs/2009.09327): the sunflower bound that is used here. It
+  builds on work of Alweiss, Lovett, Wu and Zhang (2019) and of Rao.
+
+### Fixed r (the problem as posed)
+
+- Sunder, Kumrawat and Cheri (April 2026):
+  `log f_r(N) = O_r(log N · log log log N / log log N)`. T. Bloom noted in the
+  [problem thread](https://www.erdosproblems.com/forum/thread/535) that this follows from Erdős's
+  argument with the improved sunflower bounds.
+- OpenAI, [*An exponential bound for sunflowers*](https://github.com/openai/math), 24 November 2026
+  (preprint and Lean). This implies Erdős's conjectured bound `f_r(N) ≤ N^{C_r/log log N}`.
+- Public Lean proofs of that implication:
+  [LynnAnalytics/math](https://github.com/LynnAnalytics/math) (25 November 2026),
+  [KitaKen1/erdos535-equal-pairwise-gcds](https://github.com/KitaKen1/erdos535-equal-pairwise-gcds)
+  (26 November 2026) and [plasma-ai/erdos-535](https://github.com/plasma-ai/erdos-535).
+- The limit of `log f_r(N) · log log N / log N` for each fixed `r`:
+  [DomTheDeveloper/math](https://github.com/DomTheDeveloper/math/blob/main/problems/rsa/papers/gcd-sunflowers/paper.md)
+  (29 November 2026),
+  [crabsatellite/erdos-535-equal-gcd-limit](https://github.com/crabsatellite/erdos-535-equal-gcd-limit)
+  (3 December 2026) and plasma-ai/erdos-535 (registered 19 December 2026). We found the encoding by
+  prime powers and the cutoff near `log N` independently, but these works have both and are earlier.
+
+## What this repository adds
 
 **Theorem.** Let `r = r(N)` be integers with `3 ≤ r ≤ N` and `(log r)/(log log log N) → ∞`. Then
 
@@ -35,89 +73,46 @@ Logarithms are natural.
 
 So `h(a) = a/(1+a)`.
 
-The proof is in [`proof.md`](proof.md). For the upper bound, remove the small prime factors and sort
-the remaining integers by their number `k = θ log N/log log N` of prime factors. There are at most
-`N^{θa+o(1)}` of them by the sunflower bound of Bell, Chueluecha and Warnke, and at most
-`N^{1−θ+o(1)}` by counting. The two bounds meet at `θ = 1/(1+a)`.
+| Statement | Label | Relation to earlier work |
+| --- | --- | --- |
+| Upper bound `N^{a/(1+a)+o(1)}` for `r = ⌊(log N)^a⌋`, hence `h(a) = a/(1+a)` | PROVEN | not found stated before |
+| Upper bound of the Theorem when `log r = O(log log N)` | PROVEN | not found stated before; all the steps of the method are earlier |
+| Lower bound of the Theorem and of the Corollary | PROVEN | not ours: Abbott and Gardner's construction |
+| Formula of the Theorem when `(log r)/(log log N) → ∞` (it reads `(1+o(1)) log N`) | PROVEN | already follows from Abbott and Gardner's lower bound and monotonicity of `f_r` in `r` |
+| Lean formalization of the Theorem and the Corollary | conditional on Bell–Chueluecha–Warnke | we found no earlier one |
 
-Status label: PROVEN, using the published theorem of Bell, Chueluecha and Warnke. Here this means
-that the Lean kernel checks the deduction from that theorem and that an AI referee confirmed the
-written proof. It does not mean human peer review.
+PROVEN here means: proved using the published theorem of Bell, Chueluecha and Warnke, the deduction
+checked by the Lean kernel, and the written proof in [`proof.md`](proof.md) checked by an AI
+referee. It does not mean human peer review.
 
-## What is new and earlier work
+**Method.** Remove the small prime factors and sort the remaining integers by their number
+`k = θ log N/log log N` of prime factors. An `r`-good set has at most `N^{θa+o(1)}` of them, by the
+sunflower bound, and there are at most `N^{1−θ+o(1)}` of them in total. The two bounds meet at
+`θ = 1/(1+a)`. This is the split of Erdős and of Abbott and Hanson by the number of prime factors,
+with the Bell–Chueluecha–Warnke bound in place of the Erdős–Rado theorem, after removing small
+primes. We did not find the resulting statement in the literature. When `log r = o(log log N)` the
+count is not needed: the upper bound is then the fixed-`r` argument of Sunder, Kumrawat and Cheri
+with the dependence on `r` kept.
 
-**Ours:**
+**Search.** The search for earlier work ended on 29 December 2026. It covered the problem page and
+thread, the works citing Abbott and Gardner that are listed by OpenAlex, Semantic Scholar and zbMATH,
+arXiv, GitHub, Zenodo, HAL, aiXiv, OEIS, several preprint and theorem-search services and a local
+library. It did not cover MathSciNet or Google Scholar citation lists. We did not obtain Abbott's
+1965 PhD thesis or Erdős's 1966 article in Mat. Lapok 17; arXiv was searched by metadata only;
+GitHub code-search results are truncated; and of several 2026 repositories we read only statements
+and READMEs. If you know of earlier work, please open an issue.
 
-- the upper bound `N^{a/(1+a)+o(1)}` for `r = ⌊(log N)^a⌋`, and with it the answer
-  `h(a) = a/(1+a)` to the question of Abbott and Gardner;
-- the asymptotic formula of the Theorem, for all `r` with `(log r)/(log log log N) → ∞` (for `r` a
-  power of `N`, more was known; see below);
-- the Lean formalization of both.
+## Paper
 
-**Not ours:** the lower exponent `a/(1+a)`, the sunflower bound, the idea of splitting by the number
-of prime factors, the reduction from gcds to sunflowers, and every result for fixed `r`.
+[`paper/erdos-535.pdf`](paper/erdos-535.pdf), source
+[`paper/erdos-535.tex`](paper/erdos-535.tex). Build with a TeX distribution that has `latexmk`:
 
-Growing `r`:
+```bash
+cd paper && latexmk -pdf erdos-535.tex
+```
 
-- H. L. Abbott and B. Gardner, *An extremal problem in number theory*, Canad. Math. Bull. 10 (1967)
-  173–177, [doi:10.4153/CMB-1967-015-8](https://doi.org/10.4153/CMB-1967-015-8). Theorem 1: for
-  `r = ⌊(log N)^a⌋`, every `ε > 0` and large `N`,
-  `N^{a/(1+a)−ε} < f_r(N) < N^{(2a+3)/(2a+4)+ε}`. Our lower bound uses their construction (products of
-  one prime from each of several blocks of primes). For `r` a
-  power of `N` they, and Abbott and Hanson below, quote a sharper result from Erdős's 1964 paper: for
-  `r = ⌊N^a⌋` with `0 < a < 1`, `f_r(N) = (c_a + o(1)) N` with a constant `c_a` depending only on
-  `a`. (That paper itself states, without proof, that a set of `CN` integers up to `N` contains
-  `N^{ε_C}` integers with equal pairwise gcds.) In that range our formula gives only
-  `f_r(N) = N^{1−o(1)}`.
-- **The closest earlier upper bound:** H. L. Abbott and D. Hanson, *An extremal problem in number
-  theory*, Bull. London Math. Soc. 2 (1970) 324–326,
-  [doi:10.1112/blms/2.3.324](https://doi.org/10.1112/blms/2.3.324), prove
-  `f_r(N) < N^{(a+1)/(a+2)+ε}` for `r = ⌊(log N)^a⌋`, and `f_r(N) < N^{1/2+ε}` for fixed `r`. The
-  exponent `(a+1)/(a+2)` is larger than `a/(1+a)` for every `a > 0`; for `a = 1` they are `2/3` and
-  `1/2`.
-
-The ingredients:
-
-- P. Erdős, *On a problem in elementary number theory and a combinatorial problem*, Math. Comp. 18
-  (1964) 644–646, [PDF](https://users.renyi.hu/~p_erdos/1964-10.pdf): the problem, the link with
-  sunflowers, and, for fixed `r`, the upper exponent `3/4` by counting integers with many prime
-  factors.
-- T. Bell, S. Chueluecha and L. Warnke, *Note on sunflowers*, Discrete Math. 344 (2021) 112367,
-  [arXiv:2009.09327](https://arxiv.org/abs/2009.09327): the sunflower bound that we use. It builds on
-  R. Alweiss, S. Lovett, K. Wu and J. Zhang (2019) and A. Rao
-  ([arXiv:1909.04774](https://arxiv.org/abs/1909.04774)).
-
-Fixed `r` (the problem as posed):
-
-- H. Sunder, S. Kumrawat and K. Cheri,
-  [note of April 2026](https://github.com/HrishiS18/gcd-sunflower-paper):
-  `log f_r(N) = O_r(log N · log log log N / log log N)`. T. Bloom observed in the
-  [problem thread](https://www.erdosproblems.com/forum/thread/535) (29 April 2026) that this follows
-  from Erdős's argument with the improved sunflower bounds.
-- OpenAI, [*An exponential bound for sunflowers*](https://github.com/openai/math), 24 November 2026
-  (preprint and Lean). This implies Erdős's conjectured bound `f_r(N) ≤ N^{C_r/log log N}`.
-- Lean proofs of that implication:
-  [LynnAnalytics/math](https://github.com/LynnAnalytics/math) (25 November 2026),
-  [KitaKen1/erdos535-equal-pairwise-gcds](https://github.com/KitaKen1/erdos535-equal-pairwise-gcds)
-  (26 November 2026) and [plasma-ai/erdos-535](https://github.com/plasma-ai/erdos-535) (registered
-  19 December 2026).
-- The limit of `log f_r(N) · log log N / log N` for each fixed `r`:
-  [DomTheDeveloper/math](https://github.com/DomTheDeveloper/math/blob/main/problems/rsa/papers/gcd-sunflowers/paper.md)
-  (29 November 2026),
-  [crabsatellite/erdos-535-equal-gcd-limit](https://github.com/crabsatellite/erdos-535-equal-gcd-limit)
-  (3 December 2026) and plasma-ai/erdos-535. We found the encoding by prime powers and the cutoff
-  just below `log N` independently, but these works have both and are earlier.
-
-**The slowly growing range.** When `log r = o(log log N)`, the upper bound of the Theorem needs only the
-sunflower bound and not the count. By our own hand check, which has not been audited, it follows in
-a few lines from the fixed-`r` arguments above if the dependence on `r` is tracked. We did not find
-it stated. The part for which we know no such short route is the upper bound for `r = ⌊(log N)^a⌋`,
-`a > 0`.
-
-**Limits of the search.** It ended on 26 December 2026 and covered the problem page and thread,
-GitHub, arXiv and a local library. We did not search the papers that cite Abbott and Gardner, some
-arXiv queries failed, many GitHub result lists were cut off, and we read only the statements of
-several of the repositories. If you know of earlier work, please open an issue.
+[`proof.md`](proof.md) is the earlier written proof, which the AI referee checked. The paper follows
+the organisation of the Lean proof, which treats the upper bound uniformly instead of in two cases.
 
 ## Lean formalization
 
@@ -138,17 +133,20 @@ theorem Erdos535.main (hBCW : BellChueluechaWarnke) :
 
 The first part is the Theorem and the second part is the Corollary.
 
-- **External hypothesis:** `Erdos535.main` is conditional on `BellChueluechaWarnke`, which is
-  Theorem 1 of Bell, Chueluecha and Warnke
-  ([arXiv:2009.09327v2](https://arxiv.org/abs/2009.09327v2)): there is a constant `C ≥ 4` such that
-  for all integers `p, k ≥ 2`, every family of at least `(C p log k)^k` distinct `k`-element sets
-  contains a sunflower with `p` petals. This theorem is published, but it is not in Mathlib and is
-  not proved here. Only the upper bound uses it.
-- **Without hypothesis:** `Erdos535.lower_half` is the lower bound: for every `δ > 0` and all large
+- **External hypothesis.** `Erdos535.main` is conditional on `BellChueluechaWarnke`: there is a
+  constant `C ≥ 4` such that for all integers `p, k ≥ 2`, every family of at least `(C p log k)^k`
+  distinct `k`-element sets contains a sunflower with `p` petals. This is Theorem 1 of
+  [arXiv:2009.09327v2](https://arxiv.org/abs/2009.09327v2). It is not in Mathlib and is not proved
+  here. Only the upper bound uses it. A Lean proof of this bound was merged into
+  [facebookresearch/atlas-lean](https://github.com/facebookresearch/atlas-lean/pull/41684) on
+  19 December 2026; we have not built or checked it, and this project does not use it.
+- **Without hypothesis.** `Erdos535.lower_half` is the lower bound: for every `δ > 0` and all large
   `N`, `log f_r(N) ≥ (1 − δ) log N · log r/(log r + log log N)`, under the same conditions on `r`.
-- **Axioms:** `propext`, `Classical.choice`, `Quot.sound` for both theorems. There is no `sorry` in
+- **Axioms.** `propext`, `Classical.choice`, `Quot.sound` for both theorems. There is no `sorry` in
   the project. `#print axioms` lists axioms only; the hypothesis `BellChueluechaWarnke` is visible in
   the statement of the theorem.
+- **Not formalized.** The Bell–Chueluecha–Warnke theorem, the statements about earlier work, and the
+  paper's remark on the Erdős–Rado bound.
 
 To see exactly what is claimed, read
 [`comparator/Headline/Challenge.lean`](comparator/Headline/Challenge.lean). It imports only Mathlib,
@@ -156,36 +154,53 @@ restates all definitions, and states the two theorems as `Headline.main` and `He
 with `sorry` in place of the proofs. [`Solution.lean`](comparator/Headline/Solution.lean) proves the
 same statements from the project.
 
-Build, with [elan](https://github.com/leanprover/elan) installed:
+### Build and check
+
+With [elan](https://github.com/leanprover/elan) installed, from the root of the repository:
 
 ```bash
 lake exe cache get                 # Mathlib build cache
 lake build                         # the project
-comparator/check-conformance.sh    # Challenge and Solution, and the axiom audit
+comparator/check-conformance.sh    # builds Challenge and Solution, and audits the axioms
 ```
 
 To run the comparator, which checks that the statements agree, checks the axioms, and replays the
 proofs in the Lean kernel and in nanoda, follow [`comparator/README.md`](comparator/README.md). The
-workflow [`.github/workflows/comparator.yml`](.github/workflows/comparator.yml) does the same in CI.
+workflow [`.github/workflows/comparator.yml`](.github/workflows/comparator.yml) runs both checks.
 
 ## How this was produced and checked
 
-- AI agents (Anthropic Claude models) wrote the proof, on 24 December 2026, during a sweep of the
-  Erdős problems, and the Lean formalization, on 26 December 2026.
-- An AI referee agent from the same model family checked the written proof line by line. Its report is
-  [`referee/0535-proof1.json`](referee/0535-proof1.json), with verdict `confirmed`. Paths that begin
-  with `work/0535/` in the report refer to the root of this repository. The report does not cover the
-  Lean code and did not settle novelty. When the Lean formalization was added to this repository,
-  `proof.md` was changed only in its references to earlier work and in its label line.
-- There has been no human peer review.
+- AI agents (Anthropic Claude models) wrote the proof on 24 December 2026, during a survey of Erdős
+  problems, the Lean formalization on 26 December 2026, and the paper on 29 December 2026.
+- An AI referee agent from the same model family checked [`proof.md`](proof.md) line by line. Its
+  report is [`referee/0535-proof1.json`](referee/0535-proof1.json), with verdict `confirmed`. Paths
+  that begin with `work/0535/` in the report refer to the root of this repository. The report does
+  not cover the Lean code or the paper and did not settle novelty. Since the report, `proof.md` has
+  been changed only in its references to earlier work and in its label line.
+- There has been no human review.
 
-Supporting programs, which are numerical checks and not part of the proof (run with
-`uv run <file>`):
+Supporting programs, which are numerical checks and not part of the proof (EMPIRICALLY VERIFIED for
+the ranges they test; run with [`uv`](https://docs.astral.sh/uv/), `uv run <file>`):
 
 - `check_small_cases.py`: the encoding on all triples up to 40, the block construction for
-  `r = 3, 4, 5`, and the count of Lemma 3 for `N = 200000`.
+  `r = 3, 4, 5`, and the count of the rough integers (Lemma 3 of `proof.md`) for `N = 200000`.
 - `ref1_checks.py`: the referee's checks, including exact values of `f_r(N)` for `r ≤ 6`, `N ≤ 36`.
+
+## How to cite
+
+See [`CITATION.cff`](CITATION.cff). In BibTeX:
+
+```bibtex
+@misc{McKenna2026Erdos535,
+  author       = {McKenna, Adam},
+  title        = {Sets without $r$ equal pairwise gcds when $r$ grows with $N$},
+  year         = {2026},
+  howpublished = {\url{https://github.com/mysticflounder/erdos-535}},
+  note         = {Manuscript and Lean formalization, version 1.0.0}
+}
+```
 
 ## Licence
 
-See [`LICENSE`](LICENSE): CC BY 4.0 for text and data, MIT for code. The Lean code is MIT.
+See [`LICENSE`](LICENSE): CC BY 4.0 for text and data, including the paper; MIT for code, including
+all Lean code.

@@ -1,12 +1,13 @@
-Text, proofs and data (README.md, proof.md, comparator/README.md, referee/): Creative Commons
-Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+Text, proofs and data (the paper in paper/, README.md, proof.md, comparator/README.md, referee/):
+Creative Commons Attribution 4.0 International (CC BY 4.0),
+https://creativecommons.org/licenses/by/4.0/
 
 Code, including all Lean code (Erdos535.lean, Erdos535/, comparator/), the build files, the scripts
 and the Python programs: MIT License.
 
 MIT License
 
-Copyright (c) 2026 mysticflounder
+Copyright (c) 2026 Adam McKenna
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
 associated documentation files (the "Software"), to deal in the Software without restriction,

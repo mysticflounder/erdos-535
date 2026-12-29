@@ -1,0 +1,503 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,tabularx,xcolor,array}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\emergencystretch=1.4em
+\newcommand{\lean}[1]{\texttt{#1}}
+\title{Sets without $r$ equal pairwise gcds when $r$ grows with $N$}
+\author{Adam McKenna\thanks{\texttt{adam@flounder.net}}}
+\date{December 29, 2026 (version 1.0.0)}
+\hypersetup{pdftitle={Sets without r equal pairwise gcds when r grows with N},
+ pdfauthor={Adam McKenna},bookmarksnumbered=true}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(f_r(N)\) be the largest size of a subset of \(\{1,\ldots,N\}\) in which no
+\(r\) distinct elements have the same pairwise greatest common divisor. We prove
+that
+\[
+\log f_r(N)=(1+o(1))\,\frac{\log N\,\log r}{\log r+\log\log N}
+\]
+for \(3\le r\le N\) with \((\log r)/(\log\log\log N)\to\infty\). In particular
+\(f_r(N)=N^{a/(1+a)+o(1)}\) for \(r=\lfloor(\log N)^a\rfloor\) and every fixed
+\(a>0\), which answers a question of Abbott and Gardner from 1967. The lower
+bound is essentially theirs. The upper bound removes the small prime factors,
+sorts the remaining integers by their number of prime factors, and bounds each
+class both by the sunflower theorem of Bell, Chueluecha and Warnke and by
+counting. The deduction from that sunflower theorem is formalized in Lean~4.
+This work was written by AI agents and has had no human review.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 11B75; secondary 05D05, 11N25.
+
+\noindent\textbf{Key words.} Greatest common divisors, sunflowers, extremal
+problems in number theory, Erd\H{o}s problems, formal verification.
+
+\section{Introduction}
+
+For integers \(3\le r\le N\) let \(f_r(N)\) be the largest size of a set
+\(A\subseteq\{1,\ldots,N\}\) that does not contain \(r\) distinct elements whose
+pairwise greatest common divisors are all equal. We call such a set
+\emph{\(r\)-good}. Logarithms are natural.
+
+The problem of estimating \(f_r(N)\) for fixed \(r\) is due to Erd\H{o}s; it is
+Problem~535 in the collection \cite{Bloom}. Erd\H{o}s \cite{E64} proved
+\[
+\exp\Bigl(c_r\frac{\log N}{\log\log N}\Bigr)<f_r(N)<N^{3/4+o(1)},
+\]
+linked the problem to sunflowers (systems of sets with equal pairwise
+intersections), and conjectured an upper bound of the same shape as the lower
+bound.
+
+\subsection{The case of growing \texorpdfstring{\(r\)}{r}}
+
+Abbott and Gardner \cite{AG67} studied \(r\) tending to infinity with \(N\).
+For every \(a>0\) and \(\varepsilon>0\), and \(N\) large, their Theorem~1 gives
+\begin{equation}\label{eq:ag}
+N^{a/(1+a)-\varepsilon}<f_{\lfloor(\log N)^a\rfloor}(N)<N^{(2a+3)/(2a+4)+\varepsilon}.
+\end{equation}
+They asked \cite[p.~174]{AG67} whether
+\(f_{\lfloor(\log N)^a\rfloor}(N)=N^{h(a)}\), understood up to a factor
+\(N^{o(1)}\), and if so to determine \(h(a)\). Gardner's thesis \cite{Gardner},
+which contains the same theorem, states the question in this form and records
+that it could not be settled there. Abbott and Hanson \cite{AH70} lowered the
+upper exponent in \eqref{eq:ag} to \((a+1)/(a+2)\), and proved \(1/2\) for fixed
+\(r\). For \(r=\lfloor N^a\rfloor\) with \(0<a<1\) more is known:
+\(f_r(N)=(c_a+o(1))N\), where \(c_a\) depends only on \(a\). A proof is given in
+\cite[Theorem~3.1.3]{Gardner}, where the statement is credited to the referee of
+\cite{AG67}; \cite{AG67} and \cite{AH70} attribute it to \cite{E64}.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:main}
+Let \(r=r(N)\) be integers with \(3\le r\le N\) for all large \(N\) and
+\((\log r)/(\log\log\log N)\to\infty\). Then
+\[
+\log f_r(N)=(1+o(1))\,\frac{\log N\,\log r}{\log r+\log\log N}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:power}
+For every fixed \(a>0\),
+\[
+f_{\lfloor(\log N)^a\rfloor}(N)=N^{a/(1+a)+o(1)}.
+\]
+In the notation of the question of Abbott and Gardner, \(h(a)=a/(1+a)\).
+\end{corollary}
+
+What is and is not new here is as follows.
+\begin{itemize}
+\item The lower bound of Corollary~\ref{cor:power} is that of \eqref{eq:ag}, and
+ the lower bound of Theorem~\ref{thm:main} comes from the construction of
+ \cite{AG67}.
+\item If \((\log r)/(\log\log N)\to\infty\), the formula of
+ Theorem~\ref{thm:main} reads \(\log f_r(N)=(1+o(1))\log N\), and it already
+ follows from the lower bound of \cite{AG67}, monotonicity of \(f_r(N)\) in
+ \(r\), and \(f_r(N)\le N\). For \(r\) a power of \(N\), the result quoted above
+ is far more precise.
+\item We found no earlier statement of the upper bound
+ \(N^{a/(1+a)+o(1)}\), nor of the formula of Theorem~\ref{thm:main} in the
+ range \(\log r=O(\log\log N)\). The search, ending on December~29, 2026, was
+ not exhaustive, and we make no claim of priority.
+\item The method of the upper bound is not new. Splitting by the number of prime
+ factors and applying a sunflower theorem to one side is Erd\H{o}s's argument
+ \cite{E64}; Abbott and Hanson \cite{AH70} use it for squarefree integers with
+ the Erd\H{o}s--Rado theorem. Removing the small primes is sketched in
+ \cite{E64}. The encoding of gcds by intersections of sets of prime powers is
+ used by Sunder, Kumrawat and Cheri \cite{SKC}. The sunflower theorem is that
+ of Bell, Chueluecha and Warnke \cite{BCW}; its logarithmic dependence on \(k\)
+ is what makes the two bounds of the split meet at the exponent of the lower
+ bound (see the remark at the end of Section~\ref{sec:proof}).
+\end{itemize}
+In the range \(\log r=o(\log\log N)\), the upper bound uses only the sunflower
+theorem and the removal of small primes, and is the fixed-\(r\) argument of
+\cite{SKC} with the dependence on \(r\) kept.
+
+\subsection{Fixed \texorpdfstring{\(r\)}{r}}
+
+Theorem~\ref{thm:main} says nothing about fixed \(r\), which is the problem as
+usually posed and which has been treated by others. Sunder, Kumrawat and Cheri
+\cite{SKC} (April 2026) deduced
+\(\log f_r(N)=O_r(\log N\,\log\log\log N/\log\log N)\) from \cite{BCW}; Bloom
+noted in the discussion of \cite{Bloom} that this follows from Erd\H{o}s's
+argument with the improved sunflower bounds that began with \cite{ALWZ}. An
+exponential bound for sunflowers with a fixed number of petals, announced with a
+Lean proof by OpenAI \cite{OpenAI} on November~24, 2026, implies Erd\H{o}s's
+conjectured bound \(f_r(N)\le N^{C_r/\log\log N}\). Public Lean proofs of this
+implication were given by Hughes \cite{Hughes} (November~25) and Kitamura
+\cite{Kitamura} (November~26), and by Plasma AI \cite{Plasma}. The limit of
+\(\log f_r(N)\,\log\log N/\log N\) for each fixed \(r\), in terms of the optimal
+base in the sunflower problem, was obtained in \cite{Dom} (November~29),
+\cite{Li} (December~3) and \cite{Plasma} (registered December~19).
+
+\subsection{Idea of the upper bound}
+
+Write \(L=\log N\) and \(\ell=\log\log N\). After discarding the primes up to
+\(L/\ell^2\), every integer has at most \((1+o(1))L/\ell\) prime factors. Take
+those with exactly \(k=\theta L/\ell\) prime factors, counted with multiplicity,
+and let \(r=(\log N)^{a+o(1)}\). The sunflower theorem allows at most
+\(N^{\theta a+o(1)}\) of them in an \(r\)-good set, and there are at most
+\(N^{1-\theta+o(1)}\) of them altogether. The smaller of the two is at most
+\(N^{a/(1+a)+o(1)}\), with equality at \(\theta=1/(1+a)\).
+
+\section{Tools}
+
+An \emph{\(r\)-sunflower} is a collection of \(r\) distinct sets whose pairwise
+intersections are all equal.
+
+\begin{theorem}[Bell--Chueluecha--Warnke {\cite[Theorem~1]{BCW}}]\label{thm:bcw}
+There is a constant \(C\ge4\) such that, for all integers \(p,k\ge2\), every
+family of at least \((Cp\log k)^k\) distinct \(k\)-element sets contains a
+\(p\)-sunflower.
+\end{theorem}
+
+The base of the logarithm only changes \(C\), and we use the natural logarithm.
+Let \(C_0\) be the constant of Theorem~\ref{thm:bcw}. If \(r\ge2\), \(k\ge0\) and
+\(F\) is a family of distinct \(k\)-element sets without an \(r\)-sunflower, then
+\begin{equation}\label{eq:sun}
+|F|\le\bigl(C_0\,r\log(k+2)\bigr)^k.
+\end{equation}
+For \(k\ge2\) this follows from Theorem~\ref{thm:bcw}. For \(k=1\) the members of
+\(F\) are pairwise disjoint, so \(|F|\le r-1\). For \(k=0\) we have \(|F|\le1\).
+
+We also use the estimates of Chebyshev and Mertens \cite[Chapter~2]{MV}: the
+number \(\pi(x)\) of primes up to \(x\) is \(O(x/\log x)\), the \(n\)th prime
+satisfies \(p_n\le C_1n\log(n+1)\) for a constant \(C_1\), and
+\(\sum_{p\le x}1/p=\log\log x+O(1)\).
+
+Throughout, \(L=\log N\), \(\ell=\log\log N\) and \(y=L/\ell^2\). For a positive
+integer \(n\) let \(v_p(n)\) be the exponent of the prime \(p\) in \(n\), let
+\(\Omega(n)=\sum_pv_p(n)\), and let
+\[
+S(n)=\{(p,i):p\text{ prime},\ 1\le i\le v_p(n)\}.
+\]
+
+\begin{lemma}\label{lem:encoding}
+We have \(|S(n)|=\Omega(n)\), the map \(S\) is injective, and
+\(S(m)\cap S(n)=S(\gcd(m,n))\). Consequently, distinct positive integers
+\(n_1,\ldots,n_r\) have all pairwise gcds equal if and only if
+\(S(n_1),\ldots,S(n_r)\) is an \(r\)-sunflower.
+\end{lemma}
+
+\begin{proof}
+The first two claims are unique factorization. The third is
+\(v_p(\gcd(m,n))=\min(v_p(m),v_p(n))\). If all pairwise gcds are \(d\), then all
+pairwise intersections are \(S(d)\). Conversely, if all pairwise intersections
+are equal, then the sets \(S(\gcd(n_i,n_j))\) are equal, so the gcds are equal by
+injectivity.
+\end{proof}
+
+\section{The lower bound}
+
+\begin{proposition}\label{prop:lower}
+Under the hypotheses of Theorem~\ref{thm:main},
+\[
+\log f_r(N)\ge(1+o(1))\,\frac{L\,\log r}{\log r+\ell}.
+\]
+This does not use Theorem~\ref{thm:bcw}.
+\end{proposition}
+
+\begin{proof}
+Put \(\rho=\log r\) and \(E=\rho/(\rho+\ell)\). The hypothesis gives
+\(\rho\to\infty\). Fix \(M>0\) and \(0<\delta<1\).
+
+Consider first the \(N\) with \(\rho\le M\ell\). Let \(q=r-1\) and
+\(t=\lfloor(1-\delta)L/(\rho+\ell)\rfloor\), so that \(t\to\infty\). Split the
+first \(tq\) primes into \(t\) blocks of \(q\) primes each, and let \(A\) be the
+set of the \(q^t\) products of one prime from each block. Every element of \(A\)
+is at most \(p_{tq}^t\), and \(t\le L\), \(tq\le L^{M+1}\). Hence
+\begin{align*}
+t\log p_{tq}&\le t\bigl(\log C_1+\log t+\log q+\log\log(tq+1)\bigr)\\
+&\le t\bigl(\ell+\rho+O(\log\ell)\bigr)\le(1-\delta)(1+o(1))L\le L
+\end{align*}
+for large \(N\), so \(A\subseteq\{1,\ldots,N\}\). Suppose that \(r\) distinct
+elements of \(A\) have all pairwise gcds equal to \(d\). A block contains only
+\(r-1\) primes, so two of the \(r\) products use the same prime \(p\) of that
+block. Then \(p\) divides \(d\), so all \(r\) products use \(p\). This holds for
+every block, so the \(r\) products are equal, a contradiction. Thus \(A\) is
+\(r\)-good and
+\[
+\log f_r(N)\ge t\log(r-1)=(1-\delta+o(1))\,EL.
+\]
+
+Now consider the \(N\) with \(\rho>M\ell\), and put \(r'=\lfloor L^M\rfloor\).
+Then \(3\le r'<r\) for large \(N\), and \(\log r'=M\ell+o(1)\le M\ell\). A set
+that is \(r'\)-good is \(r\)-good, so \(f_{r'}(N)\le f_r(N)\). The first case,
+applied to \(r'\), gives
+\[
+\log f_r(N)\ge(1-\delta+o(1))\frac{M}{M+1}L\ge(1-\delta+o(1))\frac{M}{M+1}EL.
+\]
+Both cases together give \(\liminf\log f_r(N)/(EL)\ge(1-\delta)M/(M+1)\). Now let
+\(\delta\to0\) and \(M\to\infty\).
+\end{proof}
+
+\section{The upper bound}\label{sec:upper}
+
+\begin{lemma}\label{lem:small}
+There is an absolute constant \(c_1\) such that the following holds for all
+large \(N\). If \(A\subseteq\{1,\ldots,N\}\) is \(r\)-good, then there is an
+\(r\)-good set \(B\subseteq\{1,\ldots,N\}\), all of whose elements have only
+prime factors greater than \(y\), with \(|A|\le|B|\exp(c_1L/\ell^2)\).
+\end{lemma}
+
+\begin{proof}
+Write each \(n\in A\) as \(n=sm\), where the prime factors of \(s\) are at most
+\(y\) and those of \(m\) exceed \(y\). Each exponent in \(s\) is at most
+\(L/\log2\), so there are at most \((1+L/\log2)^{\pi(y)}\) possible values of
+\(s\). The logarithm of this number is \(O(\ell\cdot y/\log y)=O(y)\), since
+\(\log y=\ell-2\log\ell\). Choose \(s\) for which
+\(B=\{m: sm\in A,\ \text{all prime factors of \(m\) exceed \(y\)}\}\) is
+largest. If \(m_1,\ldots,m_r\in B\) are distinct with all pairwise gcds equal to
+\(d\), then \(sm_1,\ldots,sm_r\) are distinct elements of \(A\) with all
+pairwise gcds equal to \(sd\). Hence \(B\) is \(r\)-good.
+\end{proof}
+
+\begin{lemma}\label{lem:count}
+There is an absolute constant \(c_2\) such that for all large \(N\) and every
+\(k\ge0\), the number of \(m\le N\) with \(\Omega(m)=k\) and all prime factors
+greater than \(y\) is at most \(N(y/2)^{-k}\exp(c_2L/\ell)\).
+\end{lemma}
+
+\begin{proof}
+Put \(z=y/2\). Summing over the integers \(m\) that are counted,
+\[
+\#\{m\}\le\sum_m\frac Nm=Nz^{-k}\sum_m\frac{z^{\Omega(m)}}{m}
+\le Nz^{-k}\prod_{y<p\le N}\Bigl(1-\frac zp\Bigr)^{-1}.
+\]
+For \(p>y\) we have \(0<z/p<1/2\), and \(-\log(1-x)\le2x\) on \([0,1/2]\). So the
+logarithm of the product is at most
+\(2z\sum_{p\le N}1/p\le y(\ell+O(1))=O(L/\ell)\).
+\end{proof}
+
+\begin{proposition}\label{prop:upper}
+Under the hypotheses of Theorem~\ref{thm:main},
+\[
+\log f_r(N)\le(1+o(1))\,\frac{L\,\log r}{\log r+\ell}.
+\]
+\end{proposition}
+
+\begin{proof}
+Put \(\rho=\log r\) and \(E=\rho/(\rho+\ell)\). Let \(A\) be an \(r\)-good subset
+of \(\{1,\ldots,N\}\) of size \(f_r(N)\), take \(B\) as in Lemma~\ref{lem:small},
+and for \(k\ge0\) let \(B_k=\{m\in B:\Omega(m)=k\}\). If \(m\in B\) then
+\(y^{\Omega(m)}\le m\le N\), so \(\Omega(m)\le L/\log y\). Hence \(B_k\) is empty
+unless \(k\le L/\log y\), and for large \(N\) such \(k\) satisfy \(k+2\le L\).
+
+By Lemma~\ref{lem:encoding}, the sets \(S(m)\) with \(m\in B_k\) are
+\(|B_k|\) distinct \(k\)-element sets without an \(r\)-sunflower. By
+\eqref{eq:sun}, for the \(k\) with \(B_k\) non-empty,
+\[
+|B_k|\le(C_0r\ell)^k=e^{k\alpha},\qquad\alpha=\log C_0+\rho+\log\ell.
+\]
+By Lemma~\ref{lem:count},
+\[
+|B_k|\le e^{L'-k\beta},\qquad L'=L+c_2L/\ell,\qquad\beta=\log(y/2).
+\]
+Here \(\alpha\) and \(\beta\) are positive for large \(N\). The minimum of
+\(k\alpha\) and \(L'-k\beta\) is at most their weighted mean with weights
+\(\beta/(\alpha+\beta)\) and \(\alpha/(\alpha+\beta)\), so
+\[
+|B_k|\le\exp\Bigl(\frac{\alpha L'}{\alpha+\beta}\Bigr)
+\]
+for every \(k\). The hypothesis gives \(\rho\to\infty\) and
+\(\log\ell=o(\rho)\), so \(\alpha=(1+o(1))\rho\). Also
+\(\beta=(1+o(1))\ell\) and \(L'=(1+o(1))L\). Therefore
+\(\alpha L'/(\alpha+\beta)=(1+o(1))EL\).
+
+There are at most \(L\) non-empty classes \(B_k\), so
+\(\log|B|\le(1+o(1))EL+\ell\), and by Lemma~\ref{lem:small}
+\[
+\log f_r(N)\le(1+o(1))EL+\ell+c_1L/\ell^2.
+\]
+For large \(N\) we have \(\rho\ge1\), hence \(EL\ge L/(1+\ell)\). So both error
+terms are \(o(EL)\).
+\end{proof}
+
+\section{Proof of the results}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Combine Propositions~\ref{prop:lower} and~\ref{prop:upper}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:power}]
+For \(r=\lfloor(\log N)^a\rfloor\) we have \(3\le r\le N\) for large \(N\) and
+\(\log r=a\ell+o(1)\). So the hypothesis of Theorem~\ref{thm:main} holds, and
+\(\log r/(\log r+\ell)\to a/(1+a)\).
+\end{proof}
+
+\begin{remark}
+If the Erd\H{o}s--Rado bound \(k!\,(r-1)^k\) \cite{ER60} is used in place of
+\eqref{eq:sun}, then for \(r=(\log N)^{a+o(1)}\) and \(k=\theta L/\ell\) the first
+bound on \(|B_k|\) becomes \(N^{\theta(a+1)+o(1)}\). It meets
+\(N^{1-\theta+o(1)}\) at \(\theta=1/(a+2)\), which gives the exponent
+\((a+1)/(a+2)\) of Abbott and Hanson \cite{AH70}; for fixed \(r\) the same
+computation gives their exponent \(1/2\).
+\end{remark}
+
+\section{The Lean formalization}
+
+The accompanying repository
+(\url{https://github.com/mysticflounder/erdos-535}) contains a Lean~4
+formalization, using Lean and Mathlib version 4.37.0. The project is the file
+\lean{Erdos535/Main.lean}.
+
+\paragraph{The external hypothesis.} Theorem~\ref{thm:bcw} is not in Mathlib and
+is not proved in this development. It is stated as a proposition
+\lean{Erdos535.BellChueluechaWarnke} (for sets over types in universe~0) and is
+an explicit hypothesis of the main theorem. The formal results that use it are
+therefore \emph{conditional on} it. A Lean proof of this sunflower bound was
+merged into the repository \lean{facebookresearch/atlas-lean} on December~19,
+2026 (pull request 41684) \cite{Atlas}. We have not built or checked that proof,
+and our development does not use it.
+
+\paragraph{What is checked.}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+Lean declaration & Content & Hypothesis\\
+\midrule
+\lean{Erdos535.main}, first part & Theorem~\ref{thm:main} & Theorem~\ref{thm:bcw}\\
+\lean{Erdos535.main}, second part & Corollary~\ref{cor:power} & Theorem~\ref{thm:bcw}\\
+\lean{Erdos535.lower\_half} & Proposition~\ref{prop:lower} & none\\
+\lean{Erdos535.upper\_half} & Proposition~\ref{prop:upper} & Theorem~\ref{thm:bcw}\\
+\lean{Erdos535.sunflower\_bound} & inequality \eqref{eq:sun} & Theorem~\ref{thm:bcw}\\
+\lean{Erdos535.S\_inter}, \lean{S\_injOn}, \lean{card\_S} & Lemma~\ref{lem:encoding} & none\\
+\lean{Erdos535.exists\_rough\_subfamily} & Lemma~\ref{lem:small} & none\\
+\lean{Erdos535.card\_rough\_le} & Lemma~\ref{lem:count} & none\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Chebyshev's estimates are taken from Mathlib, and the upper bound for
+\(\sum_{p\le N}1/p\) that Lemma~\ref{lem:count} needs is proved in the project.
+The proofs contain no \lean{sorry}, and \lean{Erdos535.main} and
+\lean{Erdos535.lower\_half} depend only on the axioms \lean{propext},
+\lean{Classical.choice} and \lean{Quot.sound}.
+
+\paragraph{Statement check.} The file
+\lean{comparator/Headline/Challenge.lean} imports only Mathlib, restates the
+definitions, and states \lean{Headline.main} (the first two rows of the table)
+and \lean{Headline.lower\_half}. It is the file to read in order to see what is
+claimed. The tool \href{https://github.com/leanprover/comparator}{\lean{comparator}}
+checks that the project proves exactly these statements from the permitted
+axioms, and replays the proofs in the Lean kernel and in the independent checker
+\lean{nanoda}. The repository runs this check in continuous integration.
+
+\paragraph{What is not checked.} Theorem~\ref{thm:bcw}; the statements about
+earlier work; the remark of Section~\ref{sec:proof}; and the text of this paper,
+which follows the organization of the Lean proof but was not generated from it.
+
+\section{How this work was produced and checked}
+
+AI agents (Anthropic Claude models) found and wrote the proof on December~24,
+2026, during a survey of Erd\H{o}s problems, wrote the Lean formalization on
+December~26, and wrote this paper on December~29. An AI referee agent from the
+same model family checked an earlier written version of the proof line by line
+and reported no gap; that version and the report are in the repository
+(\lean{proof.md} and \lean{referee/}). It treats the upper bound in two cases
+and passes to subsequences; this paper uses the uniform argument of the Lean
+proof. The Lean kernel checks the formal deductions, conditional on
+Theorem~\ref{thm:bcw} where stated. No human has reviewed the proof, the Lean
+code or this text, and it has not been peer reviewed.
+
+\begin{thebibliography}{99}
+
+\bibitem{AG67}
+H.~L.~Abbott and B.~Gardner, \emph{An extremal problem in number theory},
+Canad. Math. Bull. \textbf{10} (1967), 173--177.
+\href{https://doi.org/10.4153/CMB-1967-015-8}{doi:10.4153/CMB-1967-015-8}.
+
+\bibitem{AH70}
+H.~L.~Abbott and D.~Hanson, \emph{An extremal problem in number theory},
+Bull. London Math. Soc. \textbf{2} (1970), 324--326.
+\href{https://doi.org/10.1112/blms/2.3.324}{doi:10.1112/blms/2.3.324}.
+
+\bibitem{ALWZ}
+R.~Alweiss, S.~Lovett, K.~Wu and J.~Zhang, \emph{Improved bounds for the
+sunflower lemma}, Ann. of Math. (2) \textbf{194} (2021), 795--815.
+\href{https://doi.org/10.4007/annals.2021.194.3.5}{doi:10.4007/annals.2021.194.3.5}.
+
+\bibitem{Atlas}
+\lean{facebookresearch/atlas-lean}, pull request 41684, \emph{Prove the Bell
+Chueluecha Warnke form of the sunflower bound}, merged December~19, 2026.
+\url{https://github.com/facebookresearch/atlas-lean/pull/41684}.
+
+\bibitem{BCW}
+T.~Bell, S.~Chueluecha and L.~Warnke, \emph{Note on sunflowers}, Discrete Math.
+\textbf{344} (2021), 112367.
+\href{https://arxiv.org/abs/2009.09327v2}{arXiv:2009.09327v2}.
+
+\bibitem{Bloom}
+T.~F.~Bloom, \emph{Erd\H{o}s Problem \#535}, with discussion thread,
+\url{https://www.erdosproblems.com/535}, accessed December~29, 2026.
+
+\bibitem{Dom}
+Dom the Developer, \emph{Equal pairwise GCDs and LCMs in families of almost
+primes}, November 2026.
+\url{https://github.com/DomTheDeveloper/math/blob/main/problems/rsa/papers/gcd-sunflowers/paper.md}.
+
+\bibitem{E64}
+P.~Erd\H{o}s, \emph{On a problem in elementary number theory and a combinatorial
+problem}, Math. Comp. \textbf{18} (1964), 644--646.
+\href{https://doi.org/10.1090/S0025-5718-1964-0170852-8}{doi:10.1090/S0025-5718-1964-0170852-8}.
+
+\bibitem{ER60}
+P.~Erd\H{o}s and R.~Rado, \emph{Intersection theorems for systems of sets},
+J. London Math. Soc. \textbf{35} (1960), 85--90.
+\href{https://doi.org/10.1112/jlms/s1-35.1.85}{doi:10.1112/jlms/s1-35.1.85}.
+
+\bibitem{Gardner}
+B.~I.~Gardner, \emph{Some combinatorial theorems with an application to a
+problem in number theory}, M.A. thesis, Memorial University of Newfoundland,
+1967. \url{https://research.library.mun.ca/7133/}.
+
+\bibitem{Hughes}
+L.~Hughes, Lean proof in the repository \lean{LynnAnalytics/math}, November
+2026. \url{https://github.com/LynnAnalytics/math}.
+
+\bibitem{Kitamura}
+K.~Kitamura, \emph{Erd\H{o}s 535: an upper bound for sets avoiding equal pairwise
+GCDs}, Lean repository, November 2026.
+\url{https://github.com/KitaKen1/erdos535-equal-pairwise-gcds}.
+
+\bibitem{Li}
+A.~C.~Li, \emph{The limiting growth of sets avoiding equal pairwise greatest
+common divisors}, preprint and Lean repository, December 2026.
+\url{https://github.com/crabsatellite/erdos-535-equal-gcd-limit}.
+
+\bibitem{MV}
+H.~L.~Montgomery and R.~C.~Vaughan, \emph{Multiplicative number theory I.
+Classical theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge
+University Press, 2007.
+
+\bibitem{OpenAI}
+OpenAI, \emph{An exponential bound for sunflowers}, preprint and Lean proof,
+November~24, 2026. \url{https://github.com/openai/math}.
+
+\bibitem{Plasma}
+R.~Pettry (Plasma AI), \emph{Erd\H{o}s Problem 535: sets without $r$ equal
+pairwise gcds}, Lean project, 2026; Palomar registry entry
+PALOMAR-2026-12-19-000192. \url{https://github.com/plasma-ai/erdos-535}.
+
+\bibitem{SKC}
+H.~Sunder, S.~Kumrawat and K.~Cheri, \emph{Equal pairwise greatest common
+divisors and sunflowers}, note, April 2026.
+\url{https://github.com/HrishiS18/gcd-sunflower-paper}.
+
+\end{thebibliography}
+\end{document}

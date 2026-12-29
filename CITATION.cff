@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Sets without r equal pairwise gcds when r grows with N"
+abstract: >-
+  Let f_r(N) be the largest size of a subset of {1, ..., N} in which no r distinct elements have
+  the same pairwise greatest common divisor. We prove that log f_r(N) =
+  (1+o(1)) log N log r / (log r + log log N) for 3 <= r <= N with
+  (log r)/(log log log N) tending to infinity. In particular f_r(N) = N^(a/(1+a)+o(1)) for
+  r = floor((log N)^a) and every fixed a > 0, which answers a question of Abbott and Gardner
+  from 1967. The deduction from the sunflower theorem of Bell, Chueluecha and Warnke is
+  formalized in Lean 4. The work was written by AI agents and has had no human review.
+authors:
+  - family-names: McKenna
+    given-names: Adam
+repository-code: "https://github.com/mysticflounder/erdos-535"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - "Erdős problems"
+  - "greatest common divisors"
+  - "sunflowers"
+  - "number theory"
+  - "Lean 4"
+  - "mathlib"
+  - "formal verification"
+version: "1.0.0"
+date-released: "2026-12-29"

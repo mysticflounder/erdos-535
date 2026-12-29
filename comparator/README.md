@@ -58,7 +58,8 @@ git clone https://github.com/leanprover/comparator "$TOOLS/cmp"
 ( cd "$TOOLS/cmp"
   git checkout 865edc14486c3388e9225daa971da8e157488c3e
   echo 'leanprover/lean4:v4.37.0' > lean-toolchain
-  lake build
+  # The first build fetches lean4export and stops at the line patched next; this is expected.
+  lake build || true
   # Patch lean4export (see below), then build again.
   perl -pi -e 's/\QJson.Parser.anyCore.run line\E/Json.parse line/' \
     .lake/packages/lean4export/Export/Parse.lean
