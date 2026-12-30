@@ -189,6 +189,8 @@ the ranges they test; run with [`uv`](https://docs.astral.sh/uv/), `uv run <file
 
 ## How to cite
 
+DOI (all versions): [10.5281/zenodo.25783055](https://doi.org/10.5281/zenodo.25783055).
+
 See [`CITATION.cff`](CITATION.cff). In BibTeX:
 
 ```bibtex
@@ -196,6 +198,7 @@ See [`CITATION.cff`](CITATION.cff). In BibTeX:
   author       = {McKenna, Adam},
   title        = {Sets without $r$ equal pairwise gcds when $r$ grows with $N$},
   year         = {2026},
+  doi          = {10.5281/zenodo.25783055},
   howpublished = {\url{https://github.com/mysticflounder/erdos-535}},
   note         = {Manuscript and Lean formalization, version 1.0.0}
 }
