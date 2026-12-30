@@ -2,8 +2,8 @@ Text, proofs and data (the paper in paper/, README.md, proof.md, comparator/READ
 Creative Commons Attribution 4.0 International (CC BY 4.0),
 https://creativecommons.org/licenses/by/4.0/
 
-Code, including all Lean code (Erdos535.lean, Erdos535/, comparator/), the build files, the scripts
-and the Python programs: MIT License.
+Code, including all Lean code (Erdos535.lean, Erdos535/, and comparator/ apart from
+comparator/README.md), the build files, the scripts and the Python programs: MIT License.
 
 MIT License
 

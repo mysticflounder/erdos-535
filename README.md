@@ -58,8 +58,8 @@ Logarithms are natural.
   [DomTheDeveloper/math](https://github.com/DomTheDeveloper/math/blob/main/problems/rsa/papers/gcd-sunflowers/paper.md)
   (29 November 2026),
   [crabsatellite/erdos-535-equal-gcd-limit](https://github.com/crabsatellite/erdos-535-equal-gcd-limit)
-  (3 December 2026) and plasma-ai/erdos-535 (registered 19 December 2026). We found the encoding by
-  prime powers and the cutoff near `log N` independently, but these works have both and are earlier.
+  (3 December 2026) and plasma-ai/erdos-535 (registered 19 December 2026). These works use the
+  encoding by prime powers and a cutoff below `log N`, and they are earlier than this one.
 
 ## What this repository adds
 
@@ -79,7 +79,7 @@ So `h(a) = a/(1+a)`.
 | Upper bound of the Theorem when `log r = O(log log N)` | PROVEN | not found stated before; all the steps of the method are earlier |
 | Lower bound of the Theorem and of the Corollary | PROVEN | not ours: Abbott and Gardner's construction |
 | Formula of the Theorem when `(log r)/(log log N) → ∞` (it reads `(1+o(1)) log N`) | PROVEN | already follows from Abbott and Gardner's lower bound and monotonicity of `f_r` in `r` |
-| Lean formalization of the Theorem and the Corollary | conditional on Bell–Chueluecha–Warnke | we found no earlier one |
+| Lean formalization of the Theorem and the Corollary | PROVEN, conditional on Bell–Chueluecha–Warnke (Lean kernel) | we found no earlier one |
 
 PROVEN here means: proved using the published theorem of Bell, Chueluecha and Warnke, the deduction
 checked by the Lean kernel, and the written proof in [`proof.md`](proof.md) checked by an AI
@@ -176,7 +176,8 @@ workflow [`.github/workflows/comparator.yml`](.github/workflows/comparator.yml) 
   report is [`referee/0535-proof1.json`](referee/0535-proof1.json), with verdict `confirmed`. Paths
   that begin with `work/0535/` in the report refer to the root of this repository. The report does
   not cover the Lean code or the paper and did not settle novelty. Since the report, `proof.md` has
-  been changed only in its references to earlier work and in its label line.
+  been changed only in its references to earlier work, its label line, the note on its relation to
+  the paper and one sentence of the closing remark.
 - There has been no human review.
 
 Supporting programs, which are numerical checks and not part of the proof (EMPIRICALLY VERIFIED for

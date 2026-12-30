@@ -120,9 +120,10 @@ What is and is not new here is as follows.
  the Erd\H{o}s--Rado theorem. Removing the small primes is sketched in
  \cite{E64}. The encoding of gcds by intersections of sets of prime powers is
  used by Sunder, Kumrawat and Cheri \cite{SKC}. The sunflower theorem is that
- of Bell, Chueluecha and Warnke \cite{BCW}; its logarithmic dependence on \(k\)
- is what makes the two bounds of the split meet at the exponent of the lower
- bound (see the remark at the end of Section~\ref{sec:proof}).
+ of Bell, Chueluecha and Warnke \cite{BCW}. The two bounds of the split meet at
+ the exponent of the lower bound because that theorem is linear in \(r\) and
+ only logarithmic in \(k\) (see the remark at the end of
+ Section~\ref{sec:proof}).
 \end{itemize}
 In the range \(\log r=o(\log\log N)\), the upper bound uses only the sunflower
 theorem and the removal of small primes, and is the fixed-\(r\) argument of
@@ -351,10 +352,12 @@ computation gives their exponent \(1/2\).
 
 \section{The Lean formalization}
 
-The accompanying repository
-(\url{https://github.com/mysticflounder/erdos-535}) contains a Lean~4
-formalization, using Lean and Mathlib version 4.37.0. The project is the file
-\lean{Erdos535/Main.lean}.
+There is a Lean~4 formalization, using Lean and Mathlib version 4.37.0, in the
+accompanying repository,
+\begin{center}
+\url{https://github.com/mysticflounder/erdos-535}.
+\end{center}
+The project is the file \lean{Erdos535/Main.lean}.
 
 \paragraph{The external hypothesis.} Theorem~\ref{thm:bcw} is not in Mathlib and
 is not proved in this development. It is stated as a proposition
@@ -376,7 +379,7 @@ Lean declaration & Content & Hypothesis\\
 \lean{Erdos535.main}, second part & Corollary~\ref{cor:power} & Theorem~\ref{thm:bcw}\\
 \lean{Erdos535.lower\_half} & Proposition~\ref{prop:lower} & none\\
 \lean{Erdos535.upper\_half} & Proposition~\ref{prop:upper} & Theorem~\ref{thm:bcw}\\
-\lean{Erdos535.sunflower\_bound} & inequality \eqref{eq:sun} & Theorem~\ref{thm:bcw}\\
+\lean{Erdos535.sunflower\_bound} & inequality \eqref{eq:sun}, for sets of pairs \((p,i)\) & Theorem~\ref{thm:bcw}\\
 \lean{Erdos535.S\_inter}, \lean{S\_injOn}, \lean{card\_S} & Lemma~\ref{lem:encoding} & none\\
 \lean{Erdos535.exists\_rough\_subfamily} & Lemma~\ref{lem:small} & none\\
 \lean{Erdos535.card\_rough\_le} & Lemma~\ref{lem:count} & none\\

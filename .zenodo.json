@@ -7,7 +7,7 @@
       "name": "McKenna, Adam"
     }
   ],
-  "description": "Let f_r(N) be the largest size of a subset of {1, ..., N} in which no r distinct elements have the same pairwise greatest common divisor. We prove that log f_r(N) = (1+o(1)) log N log r / (log r + log log N) for 3 <= r <= N with (log r)/(log log log N) tending to infinity. In particular f_r(N) = N^(a/(1+a)+o(1)) for r = floor((log N)^a) and every fixed a > 0, which answers a question of Abbott and Gardner from 1967. The lower bound is essentially theirs. The deduction from the sunflower theorem of Bell, Chueluecha and Warnke is formalized in Lean 4. The work was written by AI agents and has had no human review.\n\nThe paper is the file paper/erdos-535.pdf in this record; its LaTeX source is paper/erdos-535.tex.",
+  "description": "Let f_r(N) be the largest size of a subset of {1, ..., N} in which no r distinct elements have the same pairwise greatest common divisor. We prove that log f_r(N) = (1+o(1)) log N log r / (log r + log log N) for 3 <= r <= N with (log r)/(log log log N) tending to infinity. In particular f_r(N) = N^(a/(1+a)+o(1)) for r = floor((log N)^a) and every fixed a > 0, which answers a question of Abbott and Gardner from 1967. The lower bound is essentially theirs. The deduction from the sunflower theorem of Bell, Chueluecha and Warnke is formalized in Lean 4. The work was written by AI agents and has had no human review.\n\nThe paper is the file paper/erdos-535.pdf in the archive of this record; its LaTeX source is paper/erdos-535.tex. The text is licensed under CC BY 4.0 and the code under the MIT License; see the file LICENSE.",
   "access_right": "open",
   "license": "cc-by-4.0",
   "language": "eng",

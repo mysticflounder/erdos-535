@@ -164,8 +164,8 @@ hypothesis of the Theorem holds and log r/(log r+ℓ) → a/(1+a). ∎
 
 **Remark.** With the 1960 Erdős-Rado bound k!(r-1)^k in place of (1), the same
 argument balances θ(a+1) against 1-θ and gives the exponent (a+1)/(a+2), and
-1/2 when r is fixed; these are the exponents of [AH70]. So the logarithmic
-sunflower bound is what makes the two exponents meet.
+1/2 when r is fixed; these are the exponents of [AH70]. The two exponents meet
+above because (1) is linear in r and only logarithmic in k.
 
 ## 4. References
 
