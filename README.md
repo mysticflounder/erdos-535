@@ -170,8 +170,8 @@ workflow [`.github/workflows/comparator.yml`](.github/workflows/comparator.yml) 
 
 ## How this was produced and checked
 
-- AI agents (Anthropic Claude models) wrote the proof on 24 December 2026, during a survey of Erdős
-  problems, the Lean formalization on 26 December 2026, and the paper on 29 December 2026.
+- AI agents (Anthropic Claude models) wrote the proof on 24 December 2026, the Lean formalization on
+  26 December 2026, and the paper on 29 December 2026.
 - An AI referee agent from the same model family checked [`proof.md`](proof.md) line by line. Its
   report is [`referee/0535-proof1.json`](referee/0535-proof1.json), with verdict `confirmed`. Paths
   that begin with `work/0535/` in the report refer to the root of this repository. The report does

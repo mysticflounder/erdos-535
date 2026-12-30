@@ -78,7 +78,7 @@ automation:
       framework: "Claude Code"
   notes: >
     AI agents wrote the informal proof and the referee report (2026-12-24) and the Lean
-    formalization (2026-12-26), in an automated survey of the Erdős problems, and the paper
+    formalization (2026-12-26), and the paper
     (2026-12-29). Run time, spend and token counts were not recorded per problem.
 
 fidelity:
